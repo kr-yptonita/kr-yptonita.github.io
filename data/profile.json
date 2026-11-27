@@ -63,8 +63,8 @@
         "en": "Epidemiological & Health Services Research Unit — Aging Area"
       },
       "summary": {
-        "es": "Trabajo en unidad de investigación enfocado en análisis cuantitativo, estudio epidemiológico y soporte computacional aplicado al área de envejecimiento y servicios de salud.",
-        "en": "Research unit work focused on quantitative analysis, epidemiological study, and computational support applied to aging and health services."
+        "es": "Servicio en unidad de investigación enfocado en análisis cuantitativo, estudio epidemiológico y soporte computacional aplicado al área de envejecimiento y servicios de salud.",
+        "en": "Research unit service focused on quantitative analysis, epidemiological study, and computational support applied to aging and health services."
       },
       "tags": ["Investigación Epidemiológica", "Análisis de Datos", "Área de Envejecimiento"]
     },
@@ -80,14 +80,14 @@
         "en": "Multisensory Neuroscience: Music and Taste"
       },
       "role": {
-        "es": "Correspondencias Crossmodales, Psicofísica y Modelado Computacional",
-        "en": "Crossmodal Correspondences, Psychophysics & Computational Modeling"
+        "es": "Modelado Computacional, Procesamiento de Audio (DSP) y Aprendizaje Profundo",
+        "en": "Computational Modeling, Audio DSP & Deep Learning"
       },
       "summary": {
-        "es": "Investigación y desarrollo de modelos computacionales y pruebas perceptuales que vinculan descriptores acústicos y musicales con los seis sabores elementales mediante redes neuronales y Series de Fourier.",
-        "en": "Research and development of computational models and perceptual instruments linking acoustic and musical descriptors to the six basic tastes via neural networks and Fourier series."
+        "es": "Investigación aplicada enfocada de forma general en el análisis de correspondencias crossmodales entre música y percepción gustativa. El enfoque técnico abarca extracción de descriptores acústicos, modelado temporal con Series de Fourier, redes neuronales en PyTorch (ROCm/CUDA) e infraestructura web fullstack (FastAPI y React).",
+        "en": "Applied research broadly examining crossmodal correspondences between music and taste perception. The technical work spans acoustic feature extraction, Fourier-series temporal modeling, PyTorch neural networks (ROCm/CUDA), and a fullstack web platform (FastAPI & React)."
       },
-      "tags": ["Psicofísica", "Audio DSP", "Series de Fourier", "PyTorch"]
+      "tags": ["Audio DSP", "PyTorch (ROCm/CUDA)", "Series de Fourier", "FastAPI / React"]
     }
   ],
   "ui": {

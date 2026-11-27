@@ -7,6 +7,206 @@ export function renderSvgPlate(plateId, lang = "es") {
   const isEs = lang === "es";
 
   switch (plateId) {
+    case "mpms-neural-net":
+      return `
+        <svg viewBox="0 0 640 380" width="100%" role="img" aria-label="${isEs ? "Diagrama genérico de red neuronal multicapa" : "Generic multilayer neural network diagram"}">
+          <rect x="8" y="8" width="624" height="364" rx="4" fill="var(--bg-elevated)" stroke="var(--rule-strong)" stroke-width="1.2"/>
+          <text x="28" y="36" font-family="IBM Plex Mono, monospace" font-size="11" fill="var(--accent)" font-weight="600">PYTORCH (ROCm / CUDA) · ${isEs ? "ARQUITECTURA NEURONAL MULTICAPA" : "MULTILAYER NEURAL ARCHITECTURE"}</text>
+          <line x1="28" y1="48" x2="612" y2="48" stroke="var(--rule)" stroke-width="1"/>
+
+          <!-- Synaptic connections: Input (4) -> Hidden 1 (5) -->
+          <g stroke="var(--rule-strong)" stroke-width="1.15" opacity="0.82">
+            <line x1="118" y1="96" x2="258" y2="82"/><line x1="118" y1="96" x2="258" y2="132"/><line x1="118" y1="96" x2="258" y2="182"/><line x1="118" y1="96" x2="258" y2="232"/><line x1="118" y1="96" x2="258" y2="282"/>
+            <line x1="118" y1="154" x2="258" y2="82"/><line x1="118" y1="154" x2="258" y2="132"/><line x1="118" y1="154" x2="258" y2="182"/><line x1="118" y1="154" x2="258" y2="232"/><line x1="118" y1="154" x2="258" y2="282"/>
+            <line x1="118" y1="212" x2="258" y2="82"/><line x1="118" y1="212" x2="258" y2="132"/><line x1="118" y1="212" x2="258" y2="182"/><line x1="118" y1="212" x2="258" y2="232"/><line x1="118" y1="212" x2="258" y2="282"/>
+            <line x1="118" y1="270" x2="258" y2="82"/><line x1="118" y1="270" x2="258" y2="132"/><line x1="118" y1="270" x2="258" y2="182"/><line x1="118" y1="270" x2="258" y2="232"/><line x1="118" y1="270" x2="258" y2="282"/>
+          </g>
+
+          <!-- Synaptic connections: Hidden 1 (5) -> Hidden 2 (4) -->
+          <g stroke="var(--accent-mid)" stroke-width="1.15" opacity="0.45">
+            <line x1="258" y1="82" x2="394" y2="96"/><line x1="258" y1="82" x2="394" y2="154"/><line x1="258" y1="82" x2="394" y2="212"/><line x1="258" y1="82" x2="394" y2="270"/>
+            <line x1="258" y1="132" x2="394" y2="96"/><line x1="258" y1="132" x2="394" y2="154"/><line x1="258" y1="132" x2="394" y2="212"/><line x1="258" y1="132" x2="394" y2="270"/>
+            <line x1="258" y1="182" x2="394" y2="96"/><line x1="258" y1="182" x2="394" y2="154"/><line x1="258" y1="182" x2="394" y2="212"/><line x1="258" y1="182" x2="394" y2="270"/>
+            <line x1="258" y1="232" x2="394" y2="96"/><line x1="258" y1="232" x2="394" y2="154"/><line x1="258" y1="232" x2="394" y2="212"/><line x1="258" y1="232" x2="394" y2="270"/>
+            <line x1="258" y1="282" x2="394" y2="96"/><line x1="258" y1="282" x2="394" y2="154"/><line x1="258" y1="282" x2="394" y2="212"/><line x1="258" y1="282" x2="394" y2="270"/>
+          </g>
+
+          <!-- Synaptic connections: Hidden 2 (4) -> Output (3) -->
+          <g stroke="var(--accent-ink)" stroke-width="1.25" opacity="0.5">
+            <line x1="394" y1="96" x2="524" y2="122"/><line x1="394" y1="96" x2="524" y2="182"/><line x1="394" y1="96" x2="524" y2="242"/>
+            <line x1="394" y1="154" x2="524" y2="122"/><line x1="394" y1="154" x2="524" y2="182"/><line x1="394" y1="154" x2="524" y2="242"/>
+            <line x1="394" y1="212" x2="524" y2="122"/><line x1="394" y1="212" x2="524" y2="182"/><line x1="394" y1="212" x2="524" y2="242"/>
+            <line x1="394" y1="270" x2="524" y2="122"/><line x1="394" y1="270" x2="524" y2="182"/><line x1="394" y1="270" x2="524" y2="242"/>
+          </g>
+
+          <!-- Highlighted forward path -->
+          <path d="M 118 154 L 258 182 L 394 154 L 524 182" fill="none" stroke="var(--accent)" stroke-width="2.2"/>
+
+          <!-- Layer 1: Input Nodes -->
+          <g fill="var(--bg-paper)" stroke="var(--accent-ink)" stroke-width="2">
+            <circle cx="118" cy="96" r="14"/><circle cx="118" cy="154" r="14"/><circle cx="118" cy="212" r="14"/><circle cx="118" cy="270" r="14"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--ink-primary)">
+            <text x="118" y="100">x₁</text><text x="118" y="158">x₂</text><text x="118" y="216">x₃</text><text x="118" y="274">xₙ</text>
+          </g>
+
+          <!-- Layer 2: Hidden Layer 1 -->
+          <g fill="var(--bg-surface)" stroke="var(--accent-mid)" stroke-width="2">
+            <circle cx="258" cy="82" r="14"/><circle cx="258" cy="132" r="14"/><circle cx="258" cy="182" r="14"/><circle cx="258" cy="232" r="14"/><circle cx="258" cy="282" r="14"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle" fill="var(--ink-secondary)">
+            <text x="258" y="86">h₁</text><text x="258" y="136">h₂</text><text x="258" y="186">h₃</text><text x="258" y="236">h₄</text><text x="258" y="286">h₅</text>
+          </g>
+
+          <!-- Layer 3: Hidden Layer 2 -->
+          <g fill="var(--bg-surface)" stroke="var(--ink-primary)" stroke-width="1.8">
+            <circle cx="394" cy="96" r="14"/><circle cx="394" cy="154" r="14"/><circle cx="394" cy="212" r="14"/><circle cx="394" cy="270" r="14"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle" fill="var(--ink-secondary)">
+            <text x="394" y="100">z₁</text><text x="394" y="158">z₂</text><text x="394" y="216">z₃</text><text x="394" y="274">zₖ</text>
+          </g>
+
+          <!-- Layer 4: Output Nodes -->
+          <g fill="var(--bg-paper)" stroke="var(--accent)" stroke-width="2.2">
+            <circle cx="524" cy="122" r="15"/><circle cx="524" cy="182" r="15"/><circle cx="524" cy="242" r="15"/>
+          </g>
+          <g font-family="IBM Plex Mono, monospace" font-size="10" text-anchor="middle" fill="var(--accent)" font-weight="600">
+            <text x="524" y="126">ŷ₁</text><text x="524" y="186">ŷ₂</text><text x="524" y="246">ŷₘ</text>
+          </g>
+
+          <!-- Layer labels & Footer strip -->
+          <g font-family="IBM Plex Mono, monospace" font-size="9.5" text-anchor="middle" fill="var(--ink-muted)">
+            <text x="118" y="314">${isEs ? "ENTRADA x ∈ ℝⁿ" : "INPUT x ∈ ℝⁿ"}</text>
+            <text x="258" y="314">${isEs ? "CAPA OCULTA 1" : "HIDDEN LAYER 1"}</text>
+            <text x="394" y="314">${isEs ? "CAPA OCULTA 2" : "HIDDEN LAYER 2"}</text>
+            <text x="524" y="314">${isEs ? "SALIDA ŷ" : "OUTPUT ŷ"}</text>
+          </g>
+
+          <rect x="28" y="328" width="584" height="30" rx="2" fill="var(--bg-surface)" stroke="var(--rule)"/>
+          <text x="320" y="347" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="10" fill="var(--ink-secondary)">σ(W · x + b) · MLP &amp; Teacher-Student DSP · FastAPI + PyTorch Pipeline</text>
+        </svg>
+      `;
+
+    case "transcript-pipeline":
+      return `
+        <svg viewBox="0 0 640 360" width="100%" role="img" aria-label="${isEs ? "Diagrama genérico de pipeline de traducción y voz en tiempo real" : "Generic real-time speech translation and voice pipeline diagram"}">
+          <rect x="8" y="8" width="624" height="344" rx="4" fill="var(--bg-elevated)" stroke="var(--rule-strong)" stroke-width="1.2"/>
+          <text x="28" y="36" font-family="IBM Plex Mono, monospace" font-size="10.5" fill="var(--accent-ink)" font-weight="600">${isEs ? "PIPELINE BIDIRECCIONAL EN STREAMING · GPU LOCAL (ROCm) · DOCKER" : "BIDIRECTIONAL STREAMING PIPELINE · LOCAL GPU (ROCm) · DOCKER"}</text>
+          <line x1="28" y1="48" x2="612" y2="48" stroke="var(--rule)" stroke-width="1"/>
+
+          <!-- Stage 1 -->
+          <rect x="28" y="72" width="128" height="92" rx="3" fill="var(--bg-surface)" stroke="var(--ink-primary)"/>
+          <text x="40" y="94" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--accent-ink)">01 // ${isEs ? "ESCUCHAR" : "LISTEN"}</text>
+          <text x="40" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink-primary)">${isEs ? "Audio + VAD" : "Audio + VAD"}</text>
+          <text x="40" y="135" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">PipeWire / WASAPI</text>
+          <text x="40" y="150" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">Silero VAD (16 kHz)</text>
+
+          <line x1="156" y1="118" x2="178" y2="118" stroke="var(--ink-primary)" stroke-width="1.4"/>
+
+          <!-- Stage 2 -->
+          <rect x="178" y="72" width="128" height="92" rx="3" fill="var(--bg-surface)" stroke="var(--accent-mid)"/>
+          <text x="190" y="94" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--accent-mid)">02 // ${isEs ? "ENTENDER" : "ASR"}</text>
+          <text x="190" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink-primary)">Streaming ASR</text>
+          <text x="190" y="135" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">faster-whisper</text>
+          <text x="190" y="150" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">LocalAgreement-2</text>
+
+          <line x1="306" y1="118" x2="328" y2="118" stroke="var(--ink-primary)" stroke-width="1.4"/>
+
+          <!-- Stage 3 -->
+          <rect x="328" y="72" width="132" height="92" rx="3" fill="var(--bg-surface)" stroke="var(--accent)"/>
+          <text x="340" y="94" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--accent)">03 // ${isEs ? "TRADUCIR" : "TRANSLATE"}</text>
+          <text x="340" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink-primary)">Local LLM (SSE)</text>
+          <text x="340" y="135" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">Llama-3 / Ollama</text>
+          <text x="340" y="150" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">${isEs ? "Corte por cláusulas" : "Clause chunking"}</text>
+
+          <line x1="460" y1="118" x2="482" y2="118" stroke="var(--accent)" stroke-width="1.4"/>
+
+          <!-- Stage 4 -->
+          <rect x="482" y="72" width="130" height="92" rx="3" fill="var(--bg-paper)" stroke="var(--accent)" stroke-width="1.4"/>
+          <text x="494" y="94" font-family="IBM Plex Mono, monospace" font-size="9.5" font-weight="600" fill="var(--accent)">04 // ${isEs ? "HABLAR" : "SPEAK"}</text>
+          <text x="494" y="116" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink-primary)">${isEs ? "Voz + Síntesis" : "Voice + TTS"}</text>
+          <text x="494" y="135" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">OpenVoice + MeloTTS</text>
+          <text x="494" y="150" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">${isEs ? "Micrófono virtual" : "Virtual mic output"}</text>
+
+          <!-- Downward connectors to UI / Routing bus -->
+          <line x1="242" y1="164" x2="242" y2="208" stroke="var(--accent-mid)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="394" y1="164" x2="394" y2="208" stroke="var(--accent)" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <line x1="547" y1="164" x2="547" y2="208" stroke="var(--accent-ink)" stroke-width="1.2"/>
+
+          <!-- Lower Output Interfaces -->
+          <rect x="28" y="208" width="278" height="84" rx="3" fill="var(--bg-paper)" stroke="var(--rule-strong)"/>
+          <text x="44" y="232" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--accent-ink)">FASTAPI + WEBSOCKETS (REAL-TIME BUS)</text>
+          <text x="44" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">• ${isEs ? "Overlay nativo transparente (PyQt6)" : "Native transparent overlay (PyQt6)"}</text>
+          <text x="44" y="273" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">• ${isEs ? "Panel web de control y vista OBS / PiP" : "Web control dashboard &amp; OBS / PiP view"}</text>
+
+          <rect x="328" y="208" width="284" height="84" rx="3" fill="var(--bg-surface)" stroke="var(--rule-strong)"/>
+          <text x="344" y="232" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--accent)">${isEs ? "ENRUTAMIENTO BIDIRECCIONAL" : "BIDIRECTIONAL AUDIO ROUTING"}</text>
+          <text x="344" y="253" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">• ${isEs ? "Audio entrante → Subtítulos + Audífonos" : "Inbound call → Subtitles + Headphones"}</text>
+          <text x="344" y="273" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="var(--ink-secondary)">• ${isEs ? "Micrófono físico → Voz traducida → App" : "Physical mic → Translated voice → Call app"}</text>
+
+          <rect x="28" y="308" width="584" height="28" rx="2" fill="var(--bg-surface)" stroke="var(--rule)"/>
+          <text x="320" y="326" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="9.5" fill="var(--ink-muted)">0 – 450 ms End-to-End Budget · Privacy-First Local Execution · Docker Compose</text>
+        </svg>
+      `;
+
+    case "bibliographic-consolidator":
+      return `
+        <svg viewBox="0 0 640 300" width="100%" role="img" aria-label="${isEs ? "Diagrama de arquitectura del consolidador de consultas bibliográficas" : "Bibliographic query consolidator architecture diagram"}">
+          <rect x="8" y="8" width="624" height="284" rx="4" fill="var(--bg-elevated)" stroke="var(--rule-strong)" stroke-width="1.2"/>
+          <text x="26" y="34" font-family="IBM Plex Mono, monospace" font-size="10.5" font-weight="600" fill="var(--accent-ink)">PYTHON CLI · ${isEs ? "CONSOLIDADOR MULTI-API DE LITERATURA CIENTÍFICA" : "MULTI-API SCIENTIFIC LITERATURE CONSOLIDATOR"}</text>
+          <line x1="26" y1="45" x2="614" y2="45" stroke="var(--rule)"/>
+
+          <!-- Left column: 4 data sources -->
+          <rect x="26" y="62" width="166" height="44" rx="3" fill="var(--bg-surface)" stroke="var(--accent-ink)"/>
+          <text x="38" y="81" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--accent-ink)">OpenAlex REST API</text>
+          <text x="38" y="97" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="var(--ink-muted)">inverted index → abstract</text>
+
+          <rect x="26" y="114" width="166" height="44" rx="3" fill="var(--bg-surface)" stroke="var(--ink-primary)"/>
+          <text x="38" y="133" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink-primary)">PubMed E-utilities</text>
+          <text x="38" y="149" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="var(--ink-muted)">esearch + efetch XML</text>
+
+          <rect x="26" y="166" width="166" height="44" rx="3" fill="var(--bg-surface)" stroke="var(--accent-mid)"/>
+          <text x="38" y="185" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--accent-mid)">Scopus &amp; WoS APIs</text>
+          <text x="38" y="201" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="var(--ink-muted)">X-ELS-APIKey / woslite</text>
+
+          <rect x="26" y="218" width="166" height="44" rx="3" fill="var(--bg-surface)" stroke="var(--rule-strong)"/>
+          <text x="38" y="237" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink-secondary)">BVS (.ris)</text>
+          <text x="38" y="253" font-family="IBM Plex Mono, monospace" font-size="8.8" fill="var(--ink-muted)">${isEs ? "ingesta local opcional" : "optional local ingest"}</text>
+
+          <!-- Connector lines to Normalizer -->
+          <g stroke="var(--rule-strong)" stroke-width="1.3">
+            <line x1="192" y1="84" x2="236" y2="146"/>
+            <line x1="192" y1="136" x2="236" y2="156"/>
+            <line x1="192" y1="188" x2="236" y2="168"/>
+            <line x1="192" y1="240" x2="236" y2="180"/>
+          </g>
+
+          <!-- Center: Normalization Engine -->
+          <rect x="236" y="88" width="184" height="148" rx="3" fill="var(--bg-paper)" stroke="var(--accent)" stroke-width="1.5"/>
+          <text x="250" y="114" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--accent)">universal_search.py</text>
+          <text x="250" y="136" font-family="Plus Jakarta Sans, sans-serif" font-size="11" font-weight="600" fill="var(--ink-primary)">${isEs ? "Motor &amp; Normalización" : "Engine &amp; Normalization"}</text>
+          <text x="250" y="158" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">• query.txt (Boolean)</text>
+          <text x="250" y="176" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-secondary)">• format_ris_entry()</text>
+          <text x="250" y="194" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">TI · AU · PY · JO</text>
+          <text x="250" y="210" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">DO · AB · DB · ER</text>
+
+          <line x1="420" y1="162" x2="452" y2="162" stroke="var(--accent)" stroke-width="1.6"/>
+
+          <!-- Right: Unified Output -->
+          <rect x="452" y="88" width="162" height="68" rx="3" fill="var(--bg-surface)" stroke="var(--ink-primary)"/>
+          <text x="466" y="113" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--ink-primary)">resultados_totales.ris</text>
+          <text x="466" y="133" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--ink-secondary)">${isEs ? "Corpus RIS unificado" : "Unified RIS corpus"}</text>
+
+          <line x1="533" y1="156" x2="533" y2="176" stroke="var(--accent-ink)" stroke-width="1.4"/>
+
+          <rect x="452" y="176" width="162" height="60" rx="3" fill="var(--bg-surface)" stroke="var(--accent-ink)"/>
+          <text x="466" y="200" font-family="IBM Plex Mono, monospace" font-size="10" font-weight="600" fill="var(--accent-ink)">VOSviewer + LaTeX</text>
+          <text x="466" y="219" font-family="Plus Jakarta Sans, sans-serif" font-size="10.5" fill="var(--ink-secondary)">${isEs ? "Clústeres y reporte" : "Clusters &amp; report"}</text>
+
+          <text x="26" y="280" font-family="IBM Plex Mono, monospace" font-size="9" fill="var(--ink-muted)">query_openalex.py · fetch_openalex_ris.py · query_pubmed.py · universal_search.py</text>
+        </svg>
+      `;
+
     case "rincon-didactico":
       return `
         <svg viewBox="0 0 640 380" width="100%" role="img" aria-label="${isEs ? "Arquitectura de Rincón Didáctico en Rust" : "Rincón Didáctico Rust architecture"}">
